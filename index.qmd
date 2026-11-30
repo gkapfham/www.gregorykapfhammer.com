@@ -123,7 +123,7 @@ organizations. Working as an Associate Professor in the [Department of
 Computer and Information Science](https://www.cis.allegheny.edu/) at
 [Allegheny College](http://www.allegheny.edu), I am an associate editor for
 the [Journal of Software: Evolution and
-Process](https://onlinelibrary.wiley.com/journal/20477481), an academic editor
+Process](https://onlinelibrary.wiley.com/journal/20477481), a former academic editor
 for the [PeerJ Computer Science](https://peerj.com/journals/computer-science/) journal,
 a program committee member for conferences like the [International Conference
 on Software Testing, Verification and
