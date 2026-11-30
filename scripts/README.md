@@ -1,7 +1,7 @@
 # Website Build Scripts
 
 This directory contains Python scripts that automate various aspects of building
-and publishing the www.gregorykapfhammer.com website. These scripts handle
+and publishing the <https://www.gregorykapfhammer.com> website. These scripts handle
 bibliography parsing, file optimization, asset copying, and deployment.
 
 ## Table of Contents
@@ -55,6 +55,7 @@ python3 -m http.server 8000
 ```
 
 **This is perfect for:**
+
 - Testing CSS/JS optimizations quickly
 - Iterating on optimization scripts
 - Verifying changes before committing
@@ -74,6 +75,7 @@ python3 -m http.server 8000
 ```
 
 **Use this when:**
+
 - You've edited `.qmd` content files
 - You need a fresh build
 - You're testing after pulling from GitHub
@@ -136,6 +138,7 @@ uv run python scripts/build-local.py --skip-render
 **What it does**:
 
 **Without `--skip-render` (full build):**
+
 1. **Render Stage** (SLOW): Runs `publish-site.py` with stages: all, render, post-render
    - Pre-render: Parse bibliography, minify files, copy files
    - Render: `quarto render` to build entire site (~5 minutes)
@@ -146,6 +149,7 @@ uv run python scripts/build-local.py --skip-render
 5. **Defer JavaScript**: Runs `defer-javascript.py --replace`
 
 **With `--skip-render` (fast mode):**
+
 1. ✅ Skip render (assumes `_site/` already exists)
 2. **Optimize Font Awesome CSS**: Runs `generate-fontawesome-subset.py --replace`
 3. **Optimize Bootstrap Icons CSS**: Runs `generate-bootstrap-icons-subset.py --replace`
@@ -374,7 +378,7 @@ uv run scripts/generate-bootstrap-icons-subset.py --replace
 **Adding new icons**:
 
 1. Use the icon in your Quarto config (e.g., `icon: twitter` in navbar)
-1. Find the icon's unicode at https://icons.getbootstrap.com/
+1. Find the icon's unicode at <https://icons.getbootstrap.com/>
 1. Add to `ICON_CODES` dict in the script
 1. Run the script - it will automatically detect and include the new icon
 
@@ -438,6 +442,7 @@ uv run scripts/purge-bootstrap-css-simple.py --replace
 **PurgeCSS configuration**:
 
 The script uses PurgeCSS with these settings:
+
 - Content sources: All HTML and JS files in `_site/`
 - No manual safelist (auto-detection only)
 - Preserves keyframes and font-face rules
@@ -545,7 +550,13 @@ uv run scripts/minify-files.py [OPTIONS]
 
 **What it does**:
 
-1. Creates timestamped backup of destination directory (`_site_backup_TIMESTAMP`)
+1. Creates a timestamped backup of the destination directory in
+   `.quarto/backups/` (for example `.quarto/backups/_site_TIMESTAMP`) and keeps
+   only the two most recent. The backup deliberately lives outside the project
+   tree: Quarto copies the untracked directories of the project into `_site`, so
+   a backup written next to `_site` came back inside it, and every build then
+   backed up the previous backups. That nested copy doubled the size of `_site`
+   on each run until a 1.2 GB output directory made `quarto preview` crawl
 1. Recursively processes all files in source directory
 1. Minifies files based on extension:
    - **CSS**: Uses `csscompressor` to remove whitespace and comments
@@ -738,7 +749,7 @@ Here's how the scripts work together in the complete build process:
 
 ### Local Development
 
-```
+```text
 1. Edit content (.qmd files)
    ↓
 2. quarto preview (live preview, scripts don't run)
@@ -750,7 +761,7 @@ Here's how the scripts work together in the complete build process:
 
 **Using the build-local.py script** (easiest method):
 
-```
+```text
 1. uv run python scripts/build-local.py
    ├─ Pre-render: parse-bibliography.py generates research pages
    ├─ Render: quarto render builds entire site
@@ -766,7 +777,7 @@ Here's how the scripts work together in the complete build process:
 
 **Fast mode** (if `_site/` already exists):
 
-```
+```text
 1. uv run python scripts/build-local.py --skip-render
    ├─ Skip slow render (use existing _site/)
    ├─ Optimize Font Awesome CSS (135KB → 2KB)
@@ -780,7 +791,7 @@ Here's how the scripts work together in the complete build process:
 
 **Manual steps** (if you need fine-grained control):
 
-```
+```text
 1. uv run scripts/publish-site.py --stages pre-render
    └─ parse-bibliography.py generates research pages
    ↓
@@ -806,7 +817,7 @@ Here's how the scripts work together in the complete build process:
 
 ### GitHub Actions (CI/CD)
 
-```
+```text
 1. Checkout code
    ↓
 2. Install uv and dependencies
