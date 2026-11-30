@@ -113,17 +113,17 @@ cited research [papers](/research/papers/index.qmd), oft-complimented
 [software](/software/index/qmd), and valued [service](/service/index.qmd) to a
 variety of organizations. I am an associate editor for the [Journal of Software:
 Evolution and Process](https://onlinelibrary.wiley.com/journal/20477481), an
-academic editor for the [PeerJ Computer
-Science](https://peerj.com/computer-science/) journal, a program committee
+prior academic editor for the [PeerJ Computer
+Science](https://peerj.com/journals/computer-science/) journal, a program committee
 member for conferences like the [International Conference on Software Testing,
 Verification and Validation](https://cs.gmu.edu/icst/index.html), and a reviewer
 for journals such as [Transactions on Software
 Engineering](https://www.computer.org/csdl/journal/ts). Along with serving as a
 review panelist at the [U.S. National Science Foundation](https://nsf.gov/), I
 lead as a session chair, program chair, and general chair for international
-workshops and conferences. As a member of software engineering teams, I create
-[software](/software/index.qmd) for the purposes of
-running novel experiments, replicating empirical studies, and transferring technology to industry.
+workshops and conferences. As a member of software engineering teams, I build
+and maintain [software](/software/index.qmd) for
+running experiments, replicating studies, and transferring technology to industry.
 
 My co-authors and I publish papers like [@Walsh2017] [{{< iconify
 fa6-solid book-open
