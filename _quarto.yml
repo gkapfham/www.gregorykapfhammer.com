@@ -22,10 +22,7 @@ website:
       <a href="https://se-radio.net/">Software Engineering Radio</a> called
       <a
       href="https://se-radio.net/2026/10/se-radio-744-danilo-krummrich-on-rust-in-the-linux-kernel/">"Danilo
-      Krummrich on Rust in the Linux Kernel"</a>! Read my
-      <a
-      href="/blog/se-radio-danilo-krummrich-rust-linux-kernel/">blog post</a>
-      about the key insights from our conversation.
+      Krummrich on Rust in the Linux Kernel"</a>!
     type: primary
   page-navigation: true
   favicon: "icons/fxemoji-rocket.svg"
