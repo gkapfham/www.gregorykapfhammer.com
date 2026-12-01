@@ -197,7 +197,7 @@ Foundation](https://nsf.gov/).
 
 As a program committee member, I help shape the technical program of
 conferences such as the [International Conference on Software
-Engineering](https://conf.researchr.org/series/icse), the [ACM International
+Engineering](https://conf.researchr.org/series/icse), the [International
 Conference on the Foundations of Software
 Engineering](https://conf.researchr.org/series/fse), the [International
 Conference on Automated Software
