@@ -40,7 +40,7 @@ the lines covered by a newly failing test with the coverage profiles of tests
 that earlier runs already classified as flaky. A failure counts as flaky when
 its coverage profile is close enough to those of known flaky tests.
 
-- **An Extensible Plugin Architecture**: The plugin hooks into pytest at
+- **An Extensible Plugin Architecture**: The plugin hooks into `Pytest` at
 initialization, collection, execution, and reporting, measures the coverage of
 each test with `Coverage.py`, and records every run in a local database so that
 later runs have history to learn from. Detectors can run in "live" mode,
