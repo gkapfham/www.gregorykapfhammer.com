@@ -51,7 +51,7 @@ every approach runs through the same pipeline.
 
 - **Controlled Empirical Comparison**: We compare five LLM-based
   configurations and the rule-based tool `Major` on 279 bugs drawn from 15
-  Defects4J projects, using downsampling to neutralize differences in mutant
+  `Defects4J` projects, using downsampling to neutralize differences in mutant
   volume, a subsumption analysis, a study of mutants that substitute for real
   defects, and a replication with a locally deployed model.
 
