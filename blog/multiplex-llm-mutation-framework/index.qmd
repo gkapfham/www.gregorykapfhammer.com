@@ -81,12 +81,12 @@ study](/blog/hazard-guided-llm-mutation/).
 produced 434 mutants. Across the 215 competent mutants, which are those that
 did not cause errors, the mutation scores were 0.72, 0.53, and 0.80,
 respectively, showing that the same framework supports a study in a second
-language.
+programming language.
 
 ## Future Work
 
-The paper treats multiplex as a workbench that should keep growing. A core
-goal is a plugin and template system so that researchers can add modules
+The paper introduces `multiplex` as a workbench that should keep growing. A
+core goal is a plugin and template system so that researchers can add modules
 without forking the repository, together with configuration options that let
 them create their own modules independently. The authors also plan an
 open-source record of mutant generation modules that researchers can draw on
