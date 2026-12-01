@@ -28,8 +28,8 @@ on to see what it does and how the tool fared!
 
 ## Key Contributions
 
-- **A Python Home for Proven Classifiers**: FlakeFighters provides the first
-Python implementation of the DeFlaker algorithm, which uses differential
+- **A Python Home for Proven Classifiers**: `FlakeFighters` provides the first
+Python implementation of the `DeFlaker` algorithm, which uses differential
 coverage to spot a failure that cannot be explained by the code that changed,
 and the first pytest plugin for failure-log matching and cosine similarity over
 failure logs. Each technique is a "flakefighter" that can run alone or
@@ -42,9 +42,9 @@ its coverage profile is close enough to those of known flaky tests.
 
 - **An Extensible Plugin Architecture**: The plugin hooks into pytest at
 initialization, collection, execution, and reporting, measures the coverage of
-each test with Coverage.py, and records every run in a local database so that
-later runs have history to learn from. Detectors can run in live mode,
-immediately after a failure, or in post-processing mode, after the suite
+each test with `Coverage.py`, and records every run in a local database so that
+later runs have history to learn from. Detectors can run in "live" mode,
+immediately after a failure, or in "post-processing" mode, after the suite
 finishes, and reruns can be triggered by configurable criteria.
 
 - **CI-Friendly Reporting**: Failures that the plugin classifies as flaky are
@@ -56,9 +56,9 @@ request. Results can also be exported to JSON, HTML, and JUnit XML files.
 
 We evaluated the plugin on failing CI workflows from the
 [home-assistant/core](https://github.com/home-assistant/core) repository, a
-Python project with close to 87,000 stars, 5,000 contributors, and about 219,000
-lines of code. The repository has more than 40,000 CI runs, almost 25,000 of
-which fail. Our study produced the following results:
+Python project with close to 87,000 stars, 5,000 contributors, and about
+219,000 lines of code. The repository has more than 40,000 CI runs, almost
+25,000 of which fail. Our study produced the following results:
 
 - **The sample**: Queries to the GitHub API, run until the hourly rate limit
   was reached, produced 23 failing workflow runs that contained 30 failing tests
