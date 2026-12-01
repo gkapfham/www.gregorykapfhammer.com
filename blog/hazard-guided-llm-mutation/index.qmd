@@ -34,8 +34,8 @@ compares to rule-based and earlier LLM-based tools.
 *m-stpa*, which first ask an LLM to explain what a method does, then perturb
 that explanation with HAZOP guide words or STPA unsafe control actions, and
 finally ask the model to turn each perturbed explanation back into Java code.
-The perturbation plays the role of a developer misreading a specification or an
-algorithm.
+The perturbation plays the role of a developer "misreading" a specification or
+an algorithm.
 
 - **Modular Framework**: The paper also presents `multiplex`, a framework that
 hosts interchangeable LLM-based mutant generation modules, along with the
