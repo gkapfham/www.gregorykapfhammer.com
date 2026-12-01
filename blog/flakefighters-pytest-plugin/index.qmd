@@ -10,19 +10,20 @@ description: >-
 
 ## Introduction
 
-A test fails on a pull request that touched nothing relevant, and the advice is
-to rerun it. The workflow may go green, but the rerun says nothing about why
-the test failed or whether the next failure is real. Repeated false alarms also
-cost compute and teach developers to distrust the suite. Researchers have
-proposed better ways to classify a failure as flaky or genuine, yet most of
-these techniques live in prototypes that handle only Java projects, so Python
-developers cannot easily try them. My colleagues and I built FlakeFighters to
-change that, and we describe it in a paper for the tools and datasets track of
-the International Conference on Automated Software Engineering [@Foster2026]
-[{{< iconify fa6-solid book-open>}}](/research/papers/foster2026/index.qmd).
-The plugin puts several flaky test classifiers behind a single pytest switch,
-and we applied it to failing workflows from a project with 219,000 lines of
-code. Read on to see what it does and how the detectors fared.
+When a test fails and it tests code that was not modified, the prevailing
+wisdom suggests that developers should rerun it. Even though the workflow may
+go green, the rerun may say nothing about why the test failed or whether the
+next failure is real. Repeated false alarms also cost compute and teach
+developers to distrust the suite. Researchers have proposed better ways to
+classify a failure as flaky or genuine, yet most of these techniques live in
+prototypes that handle only Java projects, so Python developers cannot easily
+try them. My colleagues and I built FlakeFighters to change that, and we
+describe it in a paper for the tools and datasets track of the International
+Conference on Automated Software Engineering [@Foster2026] [{{< iconify
+fa6-solid book-open>}}](/research/papers/foster2026/index.qmd). The plugin puts
+several flaky test classifiers behind a single pytest switch, and we applied it
+to failing workflows from a project with 219,000 lines of code. Read on to see
+what it does and how the detectors fared.
 
 ## Key Contributions
 
