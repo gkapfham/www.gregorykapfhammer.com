@@ -13,16 +13,15 @@ description: >-
 
 Mutation testing inserts small faults into a program and then checks whether
 the test suite notices them. One underlying idea that drives mutation testing
-is that if the inserted defect cannot be detected by the tests, then the tests
-are probably not good enough to catch real bugs either. Rule-based operators
-swap source code elements, and earlier work questions whether such mutants
-resemble the mistakes that developers actually make. Newer tools ask a large
-language model for help, but they confine it to small edits in specific
-locations. In [@Maton2026] [{{< iconify fa6-solid
-book-open>}}](/research/papers/maton2026/index.qmd), presented at the
-[International Conference on Evaluation and Assessment in Software
-Engineering](https://conf.researchr.org/home/ease-2026), my colleagues and I
-take a different route: we borrow hazard analysis techniques from
+is that if the test cannot detect the inserted defect, then they are probably
+not good enough to catch real bugs either. Rule-based operators modify source
+code elements, with prior work questioning whether such mutants resemble the
+mistakes that developers make. Newer tools ask a large language model (LLM) for
+help, but they confine it to small edits in specific locations. In [@Maton2026]
+[{{< iconify fa6-solid book-open>}}](/research/papers/maton2026/index.qmd),
+presented at the [International Conference on Evaluation and Assessment in
+Software Engineering](https://conf.researchr.org/home/ease-2026), my colleagues
+and I take a different route: we borrow hazard analysis techniques from
 safety-critical engineering and use them to make the large language model (LLM)
 misunderstand a method in a plausible way before rewriting it. The resulting
 mutants change several lines at once, yet they still compile and often still
