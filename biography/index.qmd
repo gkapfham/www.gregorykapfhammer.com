@@ -99,6 +99,24 @@ leader of software engineering teams, I create useful educational
 [software](/software/index.qmd) that supports automated tasks such as project
 assessment and team formation.
 
+::: {.callout-note appearance="simple"}
+
+## Teaching Invitation
+
+Are you planning a teaching-focused conference, workshop, or training program
+or looking for an instructor or a keynote speaker? Would an online course
+or an on-site course for your company's engineers be valuable to your team? If
+you answered "yes" to one or more of these questions, then I invite you to
+[contact](/contact/index.qmd) me. I welcome invitations to give keynotes at
+teaching conferences, to design and deliver cohort-based courses, and to lead
+corporate training for engineering teams. I am glad to discuss other formats
+that fit your audience and schedule. To see the topics and the style of
+instruction that I can bring to your event, explore my
+[teaching](/teaching/index.qmd) materials, which cover algorithm analysis, data
+structures, software engineering, software testing, and more.
+
+:::
+
 ## Research
 
 Funded by [Facebook
@@ -113,17 +131,17 @@ cited research [papers](/research/papers/index.qmd), oft-complimented
 [software](/software/index/qmd), and valued [service](/service/index.qmd) to a
 variety of organizations. I am an associate editor for the [Journal of Software:
 Evolution and Process](https://onlinelibrary.wiley.com/journal/20477481), an
-academic editor for the [PeerJ Computer
-Science](https://peerj.com/computer-science/) journal, a program committee
+prior academic editor for the [PeerJ Computer
+Science](https://peerj.com/journals/computer-science/) journal, a program committee
 member for conferences like the [International Conference on Software Testing,
 Verification and Validation](https://cs.gmu.edu/icst/index.html), and a reviewer
 for journals such as [Transactions on Software
 Engineering](https://www.computer.org/csdl/journal/ts). Along with serving as a
 review panelist at the [U.S. National Science Foundation](https://nsf.gov/), I
 lead as a session chair, program chair, and general chair for international
-workshops and conferences. As a member of software engineering teams, I create
-[software](/software/index.qmd) for the purposes of
-running novel experiments, replicating empirical studies, and transferring technology to industry.
+workshops and conferences. As a member of software engineering teams, I build
+and maintain [software](/software/index.qmd) for
+running experiments, replicating studies, and transferring technology to industry.
 
 My co-authors and I publish papers like [@Walsh2017] [{{< iconify
 fa6-solid book-open
@@ -179,7 +197,7 @@ Foundation](https://nsf.gov/).
 
 As a program committee member, I help shape the technical program of
 conferences such as the [International Conference on Software
-Engineering](https://conf.researchr.org/series/icse), the [ACM International
+Engineering](https://conf.researchr.org/series/icse), the [International
 Conference on the Foundations of Software
 Engineering](https://conf.researchr.org/series/fse), the [International
 Conference on Automated Software

@@ -149,32 +149,55 @@ body.quarto-dark {
 
 /* }}} */
 
-/* Back to Top Button {{{ */
+/* Back to Top Launch Button {{{ */
 
+/*
+ * The button that returns the reader to the top of the page is a rocket with a
+ * progress ring around it.
+ *
+ * The ring is the one piece of information that a page-length article owes its
+ * reader, and it rides on a control that already exists rather than on a new
+ * strip of chrome: the ring fills as the reader moves down the page, the plume
+ * lights while the pointer rests on the button, and pressing it fires the
+ * rocket as the page travels back up.
+ *
+ * The ring is drawn outside the orange disc, on the page surface, so that the
+ * brand orange reads against the page and not against itself. It is an SVG
+ * stroke rather than a border or a conic gradient because a changed dash offset
+ * repaints one small path, which costs nothing next to a repaint of a gradient
+ * fill, and because it scales with the button at every breakpoint.
+ *
+ * None of this adds a new element to the page flow: the button is already
+ * fixed and hidden until the reader has scrolled, so there is no layout shift
+ * to measure and no new request to fetch.
+ */
 .back-to-top {
   position: fixed;
-  bottom: 3rem;
-  right: 2rem;
+  /* Clear of the footer row: at the foot of a page the social icons sit in the
+     same corner, and the button used to stop three pixels above them. The
+     right offset lines the button up with the centre of those four icons. */
+  bottom: 4.5rem;
+  right: 2.25rem;
   width: 2.25rem;
   height: 2.25rem;
-  background-color: var(--gk-orange);
-  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: none;
   border-radius: 50%;
+  background-color: var(--gk-orange);
+  color: #ffffff;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(1rem);
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease,
+    background-color 0.2s ease;
   z-index: 999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.back-to-top:hover {
-  background-color: var(--gk-orange-hover);
-  transform: translateY(-2px);
 }
 
 .back-to-top.visible {
@@ -183,12 +206,174 @@ body.quarto-dark {
   transform: translateY(0);
 }
 
-.back-to-top svg {
-  width: 1.125rem;
-  height: 1.125rem;
+.back-to-top:hover {
+  background-color: var(--gk-orange-hover);
+  transform: translateY(-2px);
 }
 
-/* Mobile styles */
+.back-to-top:active {
+  transform: translateY(1px);
+}
+
+/* The rocket reads the scroll. Font Awesome draws it on the diagonal, so it is
+   turned by 45 degrees to point straight up when the reader is on their way
+   back up the page, and by 135 degrees to point straight down when they are
+   diving into it; the rotation is transitioned, so the rocket turns over
+   instead of jumping, and the flame follows it to the opposite end of the
+   disc. The button starts facing up, because that is the direction it flies
+   when it is pressed. */
+.back-to-top .fa-rocket {
+  position: relative;
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1;
+  transform: rotate(-45deg);
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.back-to-top.is-down .fa-rocket {
+  transform: rotate(135deg);
+}
+
+/* The exhaust is three straight lines: one to the left of the nozzle, one down
+ * the middle of it, one to the right.
+ *
+ * No filled shape and no fan. A filled shape this small is read as an outline
+ * before it is read as fire, and a fan of strokes leaving a single point closes
+ * into a trident, or into legs, at fifteen pixels tall. Three parallel lines
+ * have none of those readings, and they leave the rim of the disc alone.
+ *
+ * The rocket and its lines are one flex column, so the pair is centred in the
+ * disc as a single body. Centring the glyph on its own put the rocket high in
+ * the circle, because the lines hang outside it. Turning the rocket over
+ * reverses the column, which puts the lines at the other end and keeps the pair
+ * centred with no measured offsets to keep in step. */
+.back-to-top-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.09375rem;
+  /* Optical centring. The glyph's ink does not sit centred in its own box, and
+     the rotation that turns the rocket over inverts that offset, so each way up
+     needs its own nudge: the pair is moved until the air above the nose and the
+     air below the lines match. Measured, not guessed. */
+  transform: translateY(0.125rem);
+}
+
+.back-to-top.is-down .back-to-top-body {
+  flex-direction: column-reverse;
+  transform: translateY(-0.09375rem);
+}
+
+.back-to-top-jet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.125rem;
+  height: 0.4375rem;
+  pointer-events: none;
+}
+
+/* Facing down, the lines leave the other end of the glyph, so they hang from
+   the nozzle instead of standing on it. */
+.back-to-top.is-down .back-to-top-jet {
+  align-items: flex-end;
+}
+
+.back-to-top-jet span {
+  width: 2px;
+  border-radius: 1px;
+  background-color: #ffffff;
+  transform-origin: top center;
+}
+
+.back-to-top.is-down .back-to-top-jet span {
+  transform-origin: bottom center;
+}
+
+/* The middle line is the longest and the two beside it are a mark shorter, so
+   the three read as one jet rather than as a comb. */
+.back-to-top-jet span:nth-child(1),
+.back-to-top-jet span:nth-child(3) {
+  height: 70%;
+}
+
+.back-to-top-jet span:nth-child(2) {
+  height: 100%;
+}
+
+/* The jet fires for a moment when the rocket changes direction and then holds
+   still. A running animation would pull the eye to the corner of the page for
+   as long as the reader spends anywhere on it; a burst says what is happening
+   and then gets out of the way. The keyframes begin and end at rest, so the
+   burst never snaps when the class is removed. */
+.back-to-top.is-firing .back-to-top-jet span {
+  animation: gk-jet 0.45s cubic-bezier(0.2, 0, 0, 1) 3;
+}
+
+@keyframes gk-jet {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(0.5);
+    opacity: 0.6;
+  }
+}
+
+/* The ring is one path, one value: the script writes its dash offset. */
+.back-to-top-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 148%;
+  height: 148%;
+  overflow: visible;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  pointer-events: none;
+}
+
+.back-to-top-ring circle {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.back-to-top-ring-track {
+  stroke: rgba(33, 37, 41, 0.12);
+}
+
+.back-to-top-ring-fill {
+  stroke: var(--gk-orange);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.2s linear;
+}
+
+body.quarto-dark .back-to-top-ring-track {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+body.quarto-dark .back-to-top-ring-fill {
+  stroke: var(--gk-orange-text-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top-ring-fill,
+  .back-to-top .fa-rocket {
+    transition: none;
+  }
+
+  /* Without motion the strokes would sit still under the rocket and read as a
+     drawing rather than as thrust, so they are dropped. */
+  .back-to-top-jet {
+    display: none;
+  }
+}
+
+/* Mobile styles. The footer stacks on these screens, so its icons sit at the
+   top of it and the button sits below them: the phone keeps the button where
+   it is, because lifting it here would move it towards the icons, not away. */
 @media (max-width: 768px) {
   .back-to-top {
     bottom: 2.5rem;
@@ -197,9 +382,8 @@ body.quarto-dark {
     height: 2.5rem;
   }
 
-  .back-to-top svg {
-    width: 1.25rem;
-    height: 1.25rem;
+  .back-to-top .fa-rocket {
+    font-size: 1rem;
   }
 }
 
@@ -210,6 +394,25 @@ body.quarto-dark {
     right: 0.75rem;
     width: 2.25rem;
     height: 2.25rem;
+  }
+}
+
+/* }}} */
+
+/* Rocket Hops {{{ */
+
+/* The rocket that opens a section callout hops when the callout is hovered.
+   The callouts are the invitations to keep reading, so the small movement is
+   on the affordance the reader is already pointing at. Only the transform is
+   animated, and it is disabled when the reader asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .callout-tip .fa-rocket {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .callout-tip:hover .fa-rocket {
+    transform: translateY(-0.14em);
   }
 }
 
