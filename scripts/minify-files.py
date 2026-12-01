@@ -16,6 +16,17 @@ console = Console()
 
 DEFAULT_CONSOLE_STYLE = "bold blue"
 
+# How many backups of the destination directory to keep. Two is enough to
+# compare the last two builds and it holds the cost of the cache flat.
+BACKUPS_TO_KEEP = 2
+
+# Where the backups live. This directory is deliberately outside of the
+# project tree that Quarto copies into the site: a backup written next to
+# _site is copied back into _site by the next render, so each build would back
+# up the previous backups and the output directory would double in size on
+# every run.
+BACKUP_ROOT = Path(".quarto") / "backups"
+
 source_directory_root = ""
 
 
@@ -66,8 +77,11 @@ def minify_files(source_directory: str, destination_directory: str) -> None:  # 
                     minified_content = csscompressor.compress(original_content)
                     minified_size = len(minified_content)
                     # set the file permissions to be writable (note that the files
-                    # that are a part of site_libs are not writable by default)
-                    os.chmod(saving_file_path_str, 0o600)
+                    # that are a part of site_libs are not writable by default);
+                    # a file that the destination does not have yet is created by
+                    # the write below, so there is nothing to chmod
+                    if os.path.exists(saving_file_path_str):
+                        os.chmod(saving_file_path_str, 0o600)
                     with open(saving_file_path_str, "w") as file:
                         file.write(minified_content)
                     # display diagnostic information about the minification process
@@ -118,8 +132,11 @@ def minify_files(source_directory: str, destination_directory: str) -> None:  # 
                 minified_content = str(rjsmin.jsmin(original_content))
                 minified_size = len(minified_content)
                 # set the file permissions to be writable (note that the files
-                # that are a part of site_libs are not writable by default)
-                os.chmod(saving_file_path_str, 0o600)
+                # that are a part of site_libs are not writable by default);
+                # a file that the destination does not have yet is created by
+                # the write below, so there is nothing to chmod
+                if os.path.exists(saving_file_path_str):
+                    os.chmod(saving_file_path_str, 0o600)
                 with open(saving_file_path_str, "w") as file:
                     file.write(minified_content)
                 # display diagnostic information about the minification process
@@ -137,6 +154,22 @@ def minify_files(source_directory: str, destination_directory: str) -> None:  # 
         # not change during the recursive traversal process
         elif os.path.isdir(analysis_file_path):
             minify_files(analysis_file_path, destination_directory)
+
+
+def prune_backups(backup_root: Path) -> None:
+    """Remove the oldest backups, keeping the most recent few.
+
+    args:
+        backup_root: the directory that holds the backups
+    """
+    backups = sorted(
+        (entry for entry in backup_root.iterdir() if entry.is_dir()),
+        key=lambda entry: entry.name,
+        reverse=True,
+    )
+    for stale in backups[BACKUPS_TO_KEEP:]:
+        shutil.rmtree(stale, ignore_errors=True)
+        console.print(f"Removed the stale backup {stale}")
 
 
 def main() -> None:
@@ -181,14 +214,22 @@ def main() -> None:
         )
     # define the global source directory root
     source_directory_root = source_directory_path
-    # create a backup of the destination directory
-    timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
-    backup_directory_path = f"{destination_directory_path}_backup_{timestamp}"
-    shutil.copytree(destination_directory_path, backup_directory_path)
-    console.print(
-        f"Created a backup of the destination directory at {backup_directory_path}"
-    )
-    console.print()
+    # create a backup of the destination directory before the minification
+    # changes it; the backup lives under .quarto, which Quarto does not copy
+    # into the site, and only the most recent ones are kept
+    if os.path.isdir(destination_directory_path):
+        timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+        backup_directory_path = (
+            BACKUP_ROOT / f"{Path(destination_directory_path).name}_{timestamp}"
+        )
+        backup_directory_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(destination_directory_path, backup_directory_path)
+        console.print(
+            f"Created a backup of the destination directory at "
+            f"{backup_directory_path}"
+        )
+        prune_backups(BACKUP_ROOT)
+        console.print()
     # perform the minification of all of the files
     # inside of the directory; note that this is
     # a destructive operation that changes the
