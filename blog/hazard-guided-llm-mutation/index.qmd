@@ -12,10 +12,10 @@ description: >-
 ## Introduction
 
 Mutation testing inserts small faults into a program and then checks whether
-the test suite notices them. One underlying idea that drives mutation testing
-is that if the test cannot detect the inserted defect, then they are probably
-not good enough to catch real bugs either. Rule-based operators modify source
-code elements, with prior work questioning whether such mutants resemble the
+the test suite notices them. One idea that drives mutation testing is that if
+the test cannot detect the inserted defect, then they are probably not good
+enough to catch real bugs either. Rule-based operators modify source code
+elements, with prior work questioning whether such mutants resemble the
 mistakes that developers make. Newer tools ask a large language model (LLM) for
 help, but they confine it to small edits in specific locations. In [@Maton2026]
 [{{< iconify fa6-solid book-open>}}](/research/papers/maton2026/index.qmd),
