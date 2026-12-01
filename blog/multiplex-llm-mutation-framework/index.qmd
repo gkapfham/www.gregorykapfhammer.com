@@ -54,15 +54,16 @@ TreeSitter for Java and Python, and the execution module can drive `Maven`,
 including the original method, each generated mutant, intermediate artifacts
 such as control flow diagrams and unsafe control actions, and the test outcomes
 that decided whether a mutant survived, and a summary CSV records which tests
-killed it. A flag also emits a Marv-compatible file for interactive mutant
-review.
+killed it. A flag also emits a
+[Marv](https://github.com/SecretSheppy/marv)-compatible file for interactive
+mutant review.
 
 ## Empirical Results
 
 The paper demonstrates the framework with experiments in two languages:
 
 - **The same method, five different mutants**: For the println method in
-`Defects4J`'s `CSV` version 5, each technique produces a distinct mutant.
+`Defects4J`'s `Csv` version 5, each technique produces a distinct mutant.
 *m-stpa* drops the `null` check, *m-hazop* applies the `More` guide word and
 repeats an `append` inside a loop, *m-unguided* replaces the whole method body,
 *m-llmorpheus* changes the variable used in the condition, and *m-mutahunter*
