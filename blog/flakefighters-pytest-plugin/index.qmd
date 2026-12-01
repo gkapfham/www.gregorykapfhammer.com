@@ -18,12 +18,13 @@ developers to distrust the test suite. Researchers have proposed better ways to
 classify a failure as flaky or genuine, yet most of these techniques live in
 prototypes that handle only Java projects, so Python developers cannot easily
 try them. My colleagues and I built `FlakeFighters` to change that --- and we
-describe it in a paper for the tools and datasets track of the International
-Conference on Automated Software Engineering [@Foster2026] [{{< iconify
-fa6-solid book-open>}}](/research/papers/foster2026/index.qmd). The plugin puts
-several flaky test classifiers behind a single `Pytest` switch; we applied it
-to failing workflows from a project with 219,000 lines of code. Read on to see
-what it does and how the tool fared!
+describe it in a paper for the tools and datasets track of the [International
+Conference on Automated Software
+Engineering](https://conf.researchr.org/home/ase-2026) [@Foster2026] [{{<
+iconify fa6-solid book-open>}}](/research/papers/foster2026/index.qmd). The
+plugin puts several flaky test classifiers behind a single `Pytest` switch; we
+applied it to failing workflows from a project with 219,000 lines of code. Read
+on to see what it does and how the tool fared!
 
 ## Key Contributions
 
