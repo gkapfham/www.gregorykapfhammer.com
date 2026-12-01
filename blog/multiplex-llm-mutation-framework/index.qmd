@@ -12,14 +12,15 @@ description: >-
 ## Introduction
 
 Comparing two techniques for generating mutants with a large language model
-should be easy. Both are, at heart, prompts sent to a model. In practice, each
+(LLM) should be easy. At their core, an LLM-driven approach for creating
+mutants is a program that sends prompts to a model. However, in practice, each
 technique ships inside its own prototype, which fixes the programming language,
 the build tool, and the model provider, so a researcher who wants a fair
 comparison often has to re-implement the technique in a shared environment.
 That costs time and raises a question about whether the new implementation
 still captures the original idea. In [@Maton2026b] [{{< iconify fa6-solid
-book-open>}}](/research/papers/maton2026b/index.qmd), presented at the tools and
-datasets track of the International Conference on Automated Software
+book-open>}}](/research/papers/maton2026b/index.qmd), presented at the tools
+and datasets track of the International Conference on Automated Software
 Engineering, my colleagues and I describe multiplex, a modular framework that
 separates the parts of an LLM mutation experiment so that techniques can be
 swapped, configured, and compared. Read on to see how the framework is
