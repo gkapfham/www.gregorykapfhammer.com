@@ -1,12 +1,12 @@
 ---
 author: Gregory M. Kapfhammer
-title: "A workbench for building and comparing LLM mutant generators"
+title: "Introducing multiplex, a workbench for building and comparing LLM-driven mutant generators"
 date: '2026-09-25'
 date-format: YYYY
 categories: [post, research paper, mutation testing]
 description: >-
-  <em>One framework, interchangeable mutant
-  generators, any LLM.</em>
+  <em>Multiplex is a mutant testing framework with interchangeable mutant
+  generators, using any LLM!</em>
 ---
 
 ## Introduction
