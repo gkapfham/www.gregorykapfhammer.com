@@ -104,12 +104,12 @@ assessment and team formation.
 ## Teaching Invitation
 
 Are you planning a teaching-focused conference, workshop, or training program
-or looking for an instructor or a keynote speaker? Would a cohort-based course
+or looking for an instructor or a keynote speaker? Would an online course
 or an on-site course for your company's engineers be valuable to your team? If
 you answered "yes" to one or more of these questions, then I invite you to
 [contact](/contact/index.qmd) me. I welcome invitations to give keynotes at
 teaching conferences, to design and deliver cohort-based courses, and to lead
-corporate training for engineering teams, and I am glad to discuss other formats
+corporate training for engineering teams. I am glad to discuss other formats
 that fit your audience and schedule. To see the topics and the style of
 instruction that I can bring to your event, explore my
 [teaching](/teaching/index.qmd) materials, which cover algorithm analysis, data
