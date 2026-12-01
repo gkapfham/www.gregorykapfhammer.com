@@ -28,19 +28,19 @@ compares to rule-based and earlier LLM-based tools.
 
 ## Key Contributions
 
-- **Hazard-Guided Mutant Generation**: We introduce m-hazop and m-stpa,
-  which first ask an LLM to explain what a method does, then perturb that
-  explanation with HAZOP guide words or STPA unsafe control actions, and
-  finally ask the model to turn each perturbed explanation back into Java
-  code. The perturbation plays the role of a developer misreading a
-  specification or an algorithm.
+- **Hazard-Guided Mutant Generation**: The paper introduces *m-hazop* and
+*m-stpa*, which first ask an LLM to explain what a method does, then perturb
+that explanation with HAZOP guide words or STPA unsafe control actions, and
+finally ask the model to turn each perturbed explanation back into Java code.
+The perturbation plays the role of a developer misreading a specification or an
+algorithm.
 
-- **Modular Framework**: We present `multiplex`, a framework that hosts
-  interchangeable LLM-based mutant generation modules, along with the prompts,
-  models, and configuration needed to reproduce each technique. We use it to
-  re-implement `LLMorpheus` and `Mutahunter` as modules, and to add an
-  "unguided" baseline that prompts the model without hazard analysis, so that
-  every approach runs through the same pipeline.
+- **Modular Framework**: The paper also presents `multiplex`, a framework that
+hosts interchangeable LLM-based mutant generation modules, along with the
+prompts, models, and configuration needed to reproduce each technique. We use
+it to re-implement `LLMorpheus` and `Mutahunter` as modules, and to add an
+"unguided" baseline that prompts the model without hazard analysis, so that
+every approach runs through the same pipeline.
 
 - **Method-Level, Multi-Location Mutants**: Because a hazard-guided approach
   rewrites an entire method, its mutants touch multiple lines and syntax tree
@@ -59,39 +59,39 @@ Our study produced several findings about what hazard-guided mutants look like
 and what they are good for:
 
 - **Large mutants that still compile**: With GPT-4.1, the median edit distance
-  between a mutant and its original method is 129 for m-hazop and 66 for
-  m-stpa, compared to 7 for m-llmorpheus and 4 for m-mutahunter.
+  between a mutant and its original method is 129 for *m-hazop* and 66 for
+  *m-stpa*, compared to 7 for *m-llmorpheus* and 4 for *m-mutahunter*.
   Compilability remains high at 89.2% and 94.5%, respectively.
 
 - **Kill rates comparable to the rule-based baseline**: Developer tests kill
-  76.0% of compilable m-hazop mutants and 65.0% of compilable m-stpa
+  76.0% of compilable *m-hazop* mutants and 65.0% of compilable *m-stpa*
   mutants, close to the 62.5% achieved by `Major` and the 60.9% achieved by
   m-llmorpheus. The unguided baseline reaches 93.8%, which suggests that
   many of its mutants are trivial.
 
 - **Complementary strength after controlling for volume**: When mutant sets
   are downsampled to the same size, `Major` contributes the largest share of
-  uniquely subsuming mutants (34.2%), while m-mutahunter (18.91%) and
-  m-stpa (17.78%) are the strongest LLM-based techniques. The unguided
+  uniquely subsuming mutants (34.2%), while *m-mutahunter* (18.91%) and
+  *m-stpa* (17.78%) are the strongest LLM-based techniques. The unguided
   baseline contributes only 1.90%, which shows how much the hazard guidance
   contributes.
 
-- **Mutants that stand in for real defects**: Every technique produced at
-  least one mutant that triggered exactly the tests of a Defects4J bug that no
-  other technique matched. With downsampling applied, the average number of
-  uniquely matched defects is 10.42 for `Major`, 8.53 for m-mutahunter, 7.15
-  for m-llmorpheus, 7.09 for m-stpa, 4.98 for m-hazop, and 1.45 for the
-  unguided baseline.
+- **Mutants that stand in for real defects**: Every technique produced at least
+one mutant that triggered exactly the tests of a `Defects4J` bug that no other
+technique matched. With downsampling applied, the average number of uniquely
+matched defects is 10.42 for `Major`, 8.53 for *m-mutahunter*, 7.15 for
+*m-llmorpheus*, 7.09 for *m-stpa*, 4.98 for *m-hazop*, and 1.45 for the
+unguided baseline.
 
 - **Equivalent mutants stay in the minority**: A manual analysis of surviving
-  mutants estimates an equivalent mutant rate of 3.57% for m-hazop and 16.5%
-  for m-stpa, both above the 2.1% reported for `Major` in earlier work, yet
+  mutants estimates an equivalent mutant rate of 3.57% for *m-hazop* and 16.5%
+  for *m-stpa*, both above the 2.1% reported for `Major` in earlier work, yet
   far below the share of non-equivalent mutants that remain.
 
 - **A local model reproduces the trends**: Repeating the study with the
   open-weight `gpt-oss:20B` model yields median edit distances of 101 and 62
-  for the two hazard-guided techniques, against 11 and 2 for m-llmorpheus
-  and m-mutahunter. Compilability, kill rates, subsumption, and defect
+  for the two hazard-guided techniques, against 11 and 2 for *m-llmorpheus*
+  and *m-mutahunter*. Compilability, kill rates, subsumption, and defect
   matching follow the same patterns as with the cloud-based model.
 
 ## Future Work
